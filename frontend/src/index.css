@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-orange: #EAB308;
+  --brand-red: #DC2626;
+  --brand-dark: #000000;
+  --brand-gray: #0A0A0A;
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-[#000000] text-white font-sans antialiased selection:bg-[#EAB308]/30 m-0 p-0;
+  overflow-x: hidden;
+}
+
+.glass-morphism {
+  @apply bg-[#0A0A0A] border border-gray-800;
+}
+
+.glass-morphism-heavy {
+  @apply bg-[#0A0A0A] border border-gray-800 shadow-none;
+}
+
+.glow-orange {
+  box-shadow: 0 0 30px rgba(234, 179, 8, 0.2);
+}
+
+.glow-red {
+  box-shadow: 0 0 30px rgba(220, 38, 38, 0.2);
+}
+
+@keyframes scanline-anim {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20%;
+  background: linear-gradient(to bottom, transparent, rgba(255, 94, 0, 0.1), transparent);
+  animation: scanline-anim 10s linear infinite;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.3;
+}
+
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full transition-colors duration-200;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--brand-orange);
+}
+
+/* Auth Specifics */
+.auth-input {
+  @apply w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/5 transition-all outline-none text-sm;
+}
+
+.auth-input:focus {
+  border-color: rgba(255, 94, 0, 0.5);
+}
+
+
